@@ -1,10 +1,10 @@
 import express from "express";
 
 const app = express();
-const port = 8081;
+const port = process.env.PORT||8081;
 
 app.use(express.json());
-app.use("*", (req, res, next) => {
+app.use((req, res, next) => {
     res.setHeader("Access-Control-Allow-Origin", "*");
     res.setHeader("Access-Control-Allow-Headers", "*");
     res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
@@ -16,5 +16,5 @@ app.get("/api", (req, res) => {
 });
 
 app.listen(port, () => {
-    console.log(`Server started on http://localhost:${port}`);
+    console.log(`Server started on ${port}`);
 });
