@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-
-import AppRoutes from './routes.jsx'
+import "./index.css"
+import AppRoutes from './routes/routes.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
